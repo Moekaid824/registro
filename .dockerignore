@@ -1,0 +1,11 @@
+.git
+.github
+**/node_modules
+**/.next
+**/.env*
+**/.venv
+**/__pycache__
+**/*.pem
+**/*.key
+**/*.log
+**/.DS_Store

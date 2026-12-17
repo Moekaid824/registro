@@ -5,7 +5,10 @@
 import { mockEvents } from "./mock-events";
 import type { RegistroEvent } from "./events";
 
-export const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
+const configuredUrl = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
+// Server components use Flask directly. Browser requests use the Next.js proxy.
+export const apiUrl = configuredUrl === "/gateway" && typeof window === "undefined"
+  ? "http://127.0.0.1:5050" : configuredUrl;
 /** Without an API the site shows sample events and switches registration off. */
 export const apiConfigured = apiUrl !== "";
 

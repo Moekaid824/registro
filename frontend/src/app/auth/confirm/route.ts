@@ -9,7 +9,8 @@ import { createClient } from "@/lib/supabase/server";
  * that a customised email template produces.
  */
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = request.nextUrl;
+  const { searchParams } = request.nextUrl;
+  const origin = process.env.RENDER_EXTERNAL_URL || request.nextUrl.origin;
   const next = safeNext(searchParams.get("next"));
   const expired = NextResponse.redirect(new URL("/signin?notice=link-expired", origin));
 
